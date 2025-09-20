@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Length Converter - CM to Inches</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;500&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        .container {
+            background: rgba(20, 20, 30, 0.9);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            width: 380px;
+            border: 2px solid #6a5acd;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            color: #00e6e6;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        input {
+            width: 100%;
+            height: 45px;
+            font-size: 1em;
+            text-align: center;
+            border: 2px solid #6a5acd;
+            border-radius: 10px;
+            padding: 0.5rem;
+            outline: none;
+            margin-bottom: 20px;
+            background: #1a1a2e;
+            color: #00e6e6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        input:focus {
+            border-color: #00e6e6;
+            box-shadow: 0px 0px 10px rgba(0, 230, 230, 0.5);
+        }
+
+        button {
+            width: 100%;
+            height: 45px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff00cc, #333399);
+            color: #fff;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 5px 15px rgba(255, 0, 204, 0.5);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #00ff99;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Length Converter</h1>
+        <input type="number" id="input" placeholder="Enter length in cm">
+        <button type="submit" onclick="convert()">Convert to Inches</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function convert() {
+            const cmValue = Number(document.getElementById("input").value);
+            const inchValue = cmValue / 2.54;
+            const result = document.getElementById("result");
+
+            if (!cmValue) {
+                result.innerHTML = "⚠️ Please enter a value!";
+                result.style.color = "#ff4d4d";
+            } else {
+                result.innerHTML = `${cmValue} cm = ${inchValue.toFixed(2)} inches`;
+                result.style.color = "#00ff99";
+            }
+        }
+    </script>
+</body>
+</html>
